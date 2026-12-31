@@ -17,7 +17,7 @@ import net.minecraft.world.InteractionResult;
 import org.lwjgl.glfw.GLFW;
 
 public class PizzaClient implements ClientModInitializer {
-    public static final String[] TABS = {"Visuals", "Overlays", "World", "Tools", "Anti Leak"};
+    public static final String[] TABS = {"Visuals", "Overlays", "World"};
     public static final String[] COLOR_NAMES = {"Purple", "Red", "Blue", "Green", "Orange", "Pink", "Rainbow"};
     private static final int[] COLORS = {0xA855F7, 0xEF4444, 0x3B82F6, 0x22C55E, 0xF97316, 0xEC4899};
     public static int color = 5; // pink

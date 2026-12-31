@@ -14,7 +14,7 @@ public class PizzaScreen extends Screen {
     private static final int W = 316, H = 224, WHITE = 0xFFFFFFFF, SOFT = 0xFFE9C9DC;
     private static final FontDescription SMOOTH =
             new FontDescription.Resource(Identifier.fromNamespaceAndPath("pizzaclient", "smooth"));
-    private static final String[] PAGES = {"Visuals", "Overlays", "World", "Tools", "Anti Leak", "Customize"};
+    private static final String[] PAGES = {"Visuals", "Overlays", "World", "Customize"};
     private static final String[] VISUAL_PICS = {"trail", "halo", "ring", "sparks"};
     private static final String[][] VISUAL_HELP = {
         {"Sparkles follow", "you as you walk"}, {"A glowing ring", "over your head (F5)"},
@@ -92,14 +92,14 @@ public class PizzaScreen extends Screen {
 
     /** Where hub card number i sits: {x, y, width, height}. */
     private int[] card(int i) {
-        if (Config.STYLE[1] == 0) return new int[] {left() + 8 + (i % 3) * 102, top() + 78 + (i / 3) * 56, 96, 44};
+        if (Config.STYLE[1] == 0) return new int[] {left() + 59 + (i % 2) * 102, top() + 78 + (i / 2) * 56, 96, 44};
         return new int[] {left() + 30, top() + 52 + i * 27, 256, 24};
     }
 
     private int rows() {
         if (page == 0) return PizzaClient.VISUALS.length + 1;
         if (page == 2) return PizzaClient.WORLD.length + 1; // the extra one is the galaxy
-        if (page == 5) return STYLE_NAMES.length + 1;
+        if (page == 3) return STYLE_NAMES.length + 1;
         return 0;
     }
 
