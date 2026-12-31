@@ -10,7 +10,7 @@ import net.fabricmc.loader.api.FabricLoader;
 
 /** Remembers your menu style and switches after you close the game. */
 public class Config {
-    // background, layout, corners, border, dim
+    // background, layout, petals, glow, dim
     public static final int[] STYLE = new int[5];
     private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("pizzaclient.properties");
 
