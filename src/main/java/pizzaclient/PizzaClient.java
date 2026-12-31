@@ -41,6 +41,7 @@ public class PizzaClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         Config.load();
+        GalaxySky.register();
         KeyMapping.Category category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("pizzaclient", "main"));
         KeyMapping menu = KeyBindingHelper.registerKeyBinding(
                 new KeyMapping("key.pizzaclient.menu", GLFW.GLFW_KEY_RIGHT_SHIFT, category));
@@ -77,6 +78,8 @@ public class PizzaClient implements ClientModInitializer {
         if (WORLD_ON[0]) client.level.getLevelData().setDayTime(6000);
         if (WORLD_ON[1]) client.level.getLevelData().setDayTime(18000);
         if (WORLD_ON[2]) client.level.getLevelData().setDayTime(12500);
+        // the galaxy looks best at night, unless you picked a time yourself
+        if (GalaxySky.galaxy >= 0 && !WORLD_ON[0] && !WORLD_ON[2]) client.level.getLevelData().setDayTime(18000);
         if (WORLD_ON[3]) client.level.setRainLevel(0);
         if (WORLD_ON[4]) spawn(client, ParticleTypes.CHERRY_LEAVES, 2);
         if (WORLD_ON[5]) spawn(client, ParticleTypes.SNOWFLAKE, 6);

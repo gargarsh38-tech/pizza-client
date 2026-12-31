@@ -99,14 +99,15 @@ public class PizzaScreen extends Screen {
 
     private int rows() {
         if (page == 0) return PizzaClient.VISUALS.length + 1;
-        if (page == 2) return PizzaClient.WORLD.length;
+        if (page == 2) return PizzaClient.WORLD.length + 1; // the extra one is the galaxy
         if (page == 5) return STYLE_NAMES.length + 1;
         return 0;
     }
 
     /** Where option number i sits on a section page. World uses two columns. */
     private int[] option(int i) {
-        if (page == 2) return new int[] {left() + 8 + (i % 2) * 91, top() + 52 + (i / 2) * 27, 87, 24};
+        if (page == 2 && i == PizzaClient.WORLD.length) return new int[] {left() + 8, top() + 196, 178, 24};
+        if (page == 2) return new int[] {left() + 8 + (i % 2) * 91, top() + 52 + (i / 2) * 24, 87, 24};
         return new int[] {left() + 8, top() + 52 + i * 27, 178, 24};
     }
 
@@ -176,7 +177,8 @@ public class PizzaScreen extends Screen {
         int[] o = option(i);
         boolean hover = inside(mouseX, mouseY, o);
         if (hover) shown = i;
-        String shape = page == 2 ? "cell" : "row";
+        boolean small = page == 2 && i < PizzaClient.WORLD.length;
+        String shape = small ? "cell" : "row";
         boolean on = false;
         String name, value = null;
         if (page == 0 && i < PizzaClient.VISUALS.length) {
@@ -185,6 +187,9 @@ public class PizzaScreen extends Screen {
         } else if (page == 0) {
             name = "Wings";
             value = PizzaClient.wing < 0 ? "Off" : PizzaClient.WINGS[PizzaClient.wing];
+        } else if (page == 2 && !small) {
+            name = "Galaxy sky";
+            value = GalaxySky.galaxy < 0 ? "Off" : GalaxySky.NAMES[GalaxySky.galaxy];
         } else if (page == 2) {
             name = PizzaClient.WORLD[i];
             on = PizzaClient.WORLD_ON[i];
@@ -199,7 +204,7 @@ public class PizzaScreen extends Screen {
         picture(g, shape, o[0], o[1], o[2], o[3]);
         if (on || hover) picture(g, "glow_" + shape, o[0], o[1], o[2], o[3], o[2], o[3], accent);
 
-        if (page == 2) {
+        if (small) {
             // small buttons: the glow and pink text show it is on
             center(g, name, o[0] + o[2] / 2f, o[1] + 7, 0.9f, on ? WHITE : 0xFFBFA6B8);
             return;
@@ -231,6 +236,12 @@ public class PizzaScreen extends Screen {
                     : PizzaClient.WINGS[PizzaClient.wing].toLowerCase(java.util.Locale.ROOT);
             lines.add("Click to switch");
             lines.add("See them with F5");
+        } else if (page == 2 && i == PizzaClient.WORLD.length) {
+            name = "Galaxy sky";
+            pic = GalaxySky.galaxy < 0 ? "galaxy_off"
+                    : "galaxy_" + GalaxySky.NAMES[GalaxySky.galaxy].toLowerCase(java.util.Locale.ROOT);
+            lines.add("Click: blue, red,");
+            lines.add("green or off");
         } else if (page == 2) {
             name = PizzaClient.WORLD[i];
             pic = "w" + i;
@@ -289,6 +300,8 @@ public class PizzaScreen extends Screen {
             PizzaClient.ON[i] = !PizzaClient.ON[i];
         } else if (page == 0) {
             PizzaClient.wing = PizzaClient.wing + 1 < PizzaClient.WINGS.length ? PizzaClient.wing + 1 : -1;
+        } else if (page == 2 && i == PizzaClient.WORLD.length) {
+            GalaxySky.galaxy = GalaxySky.galaxy + 1 < GalaxySky.NAMES.length ? GalaxySky.galaxy + 1 : -1;
         } else if (page == 2) {
             PizzaClient.WORLD_ON[i] = !PizzaClient.WORLD_ON[i];
             // day, night and sunset: only one at a time
