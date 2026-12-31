@@ -15,7 +15,6 @@ public class PizzaScreen extends Screen {
     private static final FontDescription SMOOTH =
             new FontDescription.Resource(Identifier.fromNamespaceAndPath("pizzaclient", "smooth"));
     private static final String[] PAGES = {"Visuals", "Overlays", "World", "Tools", "Anti Leak", "Customize"};
-    private static final String[] THUMBS = {"visuals", "overlays", "world", "tools", "antileak", "customize"};
     private static final String[] VISUAL_PICS = {"trail", "halo", "ring", "sparks"};
     private static final String[][] VISUAL_HELP = {
         {"Sparkles follow", "you as you walk"}, {"A glowing ring", "over your head (F5)"},
@@ -37,7 +36,7 @@ public class PizzaScreen extends Screen {
     private int shown = 0; // which option the preview picture is for
 
     public PizzaScreen() {
-        super(Component.literal("Pizza Client"));
+        super(Component.literal("Lkyms Visuals"));
     }
 
     private int left() { return (width - W) / 2; }
@@ -93,7 +92,7 @@ public class PizzaScreen extends Screen {
 
     /** Where hub card number i sits: {x, y, width, height}. */
     private int[] card(int i) {
-        if (Config.STYLE[1] == 0) return new int[] {left() + 8 + (i % 3) * 102, top() + 52 + (i / 3) * 83, 96, 78};
+        if (Config.STYLE[1] == 0) return new int[] {left() + 8 + (i % 3) * 102, top() + 78 + (i / 3) * 56, 96, 44};
         return new int[] {left() + 30, top() + 52 + i * 27, 256, 24};
     }
 
@@ -137,8 +136,7 @@ public class PizzaScreen extends Screen {
         if (Config.STYLE[3] == 0) picture(g, "glow_panel", x, y, W, H, W, H, accent);
 
         if (page < 0) {
-            center(g, "Pizza Client", x + W / 2f, y + 10, 2f, WHITE);
-            center(g, "make it yours", x + W / 2f, y + 33, 0.85f, SOFT);
+            center(g, "Lkyms Visuals", x + W / 2f, y + 24, 2f, WHITE);
             for (int i = 0; i < PAGES.length; i++) hubCard(g, i, mouseX, mouseY, accent);
             return;
         }
@@ -165,11 +163,9 @@ public class PizzaScreen extends Screen {
         picture(g, grid ? "card" : "wide", c[0], cy, c[2], c[3]);
         if (hover) picture(g, grid ? "glow_card" : "glow_wide", c[0], cy, c[2], c[3], c[2], c[3], accent);
         if (grid) {
-            picture(g, "th_" + THUMBS[i], c[0] + 4, cy + 4, 88, 48);
-            center(g, PAGES[i], c[0] + c[2] / 2f, cy + 57, 1f, WHITE);
+            center(g, PAGES[i], c[0] + c[2] / 2f, cy + 17, 1.1f, WHITE);
         } else {
-            picture(g, "th_" + THUMBS[i], c[0] + 5, cy + 3, 33, 18, 88, 48, WHITE);
-            write(g, PAGES[i], c[0] + 46, cy + 7, WHITE);
+            center(g, PAGES[i], c[0] + c[2] / 2f, cy + 7, 1f, WHITE);
         }
     }
 
