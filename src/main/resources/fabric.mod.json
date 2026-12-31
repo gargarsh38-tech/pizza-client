@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "pizzaclient",
+  "version": "1.0.0",
+  "name": "Pizza Client",
+  "description": "Cool client-side visuals with a menu on Right Shift.",
+  "environment": "client",
+  "entrypoints": { "client": ["pizzaclient.PizzaClient"] },
+  "depends": { "fabricloader": ">=0.18.0", "minecraft": "1.21.11", "fabric-api": "*" }
+}
