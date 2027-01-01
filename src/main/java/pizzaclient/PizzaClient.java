@@ -42,6 +42,7 @@ public class PizzaClient implements ClientModInitializer {
     public void onInitializeClient() {
         Config.load();
         GalaxySky.register();
+        Skins.register();
         KeyMapping.Category category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("pizzaclient", "main"));
         KeyMapping menu = KeyBindingHelper.registerKeyBinding(
                 new KeyMapping("key.pizzaclient.menu", GLFW.GLFW_KEY_RIGHT_SHIFT, category));
@@ -54,6 +55,7 @@ public class PizzaClient implements ClientModInitializer {
             while (menu.consumeClick()) {
                 if (client.screen == null) client.setScreen(new PizzaScreen());
             }
+            if (Skins.changed && client.screen == null) Skins.apply(client);
             if (client.player != null && client.level != null && !client.isPaused()) {
                 effects(client);
                 world(client);

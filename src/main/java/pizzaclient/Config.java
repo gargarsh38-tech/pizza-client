@@ -25,6 +25,9 @@ public class Config {
         PizzaClient.color = number(p, "color", PizzaClient.color, 0, PizzaClient.COLOR_NAMES.length - 1);
         PizzaClient.wing = number(p, "wing", PizzaClient.wing, -1, PizzaClient.WINGS.length - 1);
         GalaxySky.galaxy = number(p, "galaxy", -1, -1, GalaxySky.NAMES.length - 1);
+        for (int i = 0; i < Skins.PICKED.length; i++) {
+            Skins.PICKED[i] = number(p, "skin" + i, -1, -1, Skins.KEYS[i].length - 1);
+        }
         for (int i = 0; i < STYLE.length; i++) STYLE[i] = number(p, "style" + i, 0, 0, 2);
         for (int i = 0; i < PizzaClient.ON.length; i++) {
             PizzaClient.ON[i] = number(p, "visual" + i, PizzaClient.ON[i] ? 1 : 0, 0, 1) == 1;
@@ -38,6 +41,7 @@ public class Config {
         Properties p = new Properties();
         p.setProperty("color", "" + PizzaClient.color);
         p.setProperty("wing", "" + PizzaClient.wing);
+        for (int i = 0; i < Skins.PICKED.length; i++) p.setProperty("skin" + i, "" + Skins.PICKED[i]);
         p.setProperty("galaxy", "" + GalaxySky.galaxy);
         for (int i = 0; i < STYLE.length; i++) p.setProperty("style" + i, "" + STYLE[i]);
         for (int i = 0; i < PizzaClient.ON.length; i++) p.setProperty("visual" + i, PizzaClient.ON[i] ? "1" : "0");

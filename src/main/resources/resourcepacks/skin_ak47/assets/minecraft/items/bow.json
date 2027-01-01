@@ -1,0 +1,1 @@
+{"model": {"type": "minecraft:condition", "property": "minecraft:using_item", "on_false": {"type": "minecraft:model", "model": "pizzaclient:item/ak47"}, "on_true": {"type": "minecraft:model", "model": "pizzaclient:item/ak47_fire"}}}

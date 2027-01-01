@@ -98,6 +98,7 @@ public class PizzaScreen extends Screen {
 
     private int rows() {
         if (page == 0) return PizzaClient.VISUALS.length + 1;
+        if (page == 1) return Skins.SLOTS.length;
         if (page == 2) return PizzaClient.WORLD.length + 1; // the extra one is the galaxy
         if (page == 3) return STYLE_NAMES.length + 1;
         return 0;
@@ -180,6 +181,9 @@ public class PizzaScreen extends Screen {
         if (page == 0 && i < PizzaClient.VISUALS.length) {
             name = PizzaClient.VISUALS[i];
             on = PizzaClient.ON[i];
+        } else if (page == 1) {
+            name = Skins.SLOTS[i];
+            value = Skins.PICKED[i] < 0 ? "Normal" : Skins.NAMES[i][Skins.PICKED[i]];
         } else if (page == 0) {
             name = "Wings";
             value = PizzaClient.wing < 0 ? "Off" : PizzaClient.WINGS[PizzaClient.wing];
@@ -226,6 +230,11 @@ public class PizzaScreen extends Screen {
             pic = VISUAL_PICS[i];
             lines.add(VISUAL_HELP[i][0]);
             lines.add(VISUAL_HELP[i][1]);
+        } else if (page == 1) {
+            name = Skins.PICKED[i] < 0 ? Skins.SLOTS[i] : Skins.NAMES[i][Skins.PICKED[i]];
+            pic = Skins.PICKED[i] < 0 ? "noskin" : Skins.KEYS[i][Skins.PICKED[i]];
+            lines.add("Click to switch");
+            lines.add("Close menu to use");
         } else if (page == 0) {
             name = "Wings";
             pic = PizzaClient.wing < 0 ? "nowings"
@@ -294,6 +303,8 @@ public class PizzaScreen extends Screen {
         shown = i;
         if (page == 0 && i < PizzaClient.VISUALS.length) {
             PizzaClient.ON[i] = !PizzaClient.ON[i];
+        } else if (page == 1) {
+            Skins.next(i);
         } else if (page == 0) {
             PizzaClient.wing = PizzaClient.wing + 1 < PizzaClient.WINGS.length ? PizzaClient.wing + 1 : -1;
         } else if (page == 2 && i == PizzaClient.WORLD.length) {
