@@ -10,10 +10,10 @@ import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 
-/** Stars, a galaxy and planets drawn far away around you. */
+/** Swirling colored energy drawn far away around you. */
 public class GalaxySky {
     public static final String[] NAMES = {"Blue", "Red", "Green"};
-    private static final int[] TINTS = {0x5AA0FF, 0xFF5A64, 0x50E696};
+    private static final int[] TINTS = {0x3C82FF, 0xFF2D46, 0x28E682};
     public static int galaxy = -1; // -1 means off
 
     public static void register() {
@@ -28,26 +28,50 @@ public class GalaxySky {
         PoseStack.Pose pose = context.matrices().last();
         int tint = TINTS[galaxy];
 
-        VertexConsumer nebula = buffer(context, "nebula");
-        sprite(nebula, pose, far, 20, 55, 75, 38, tint, 210);
-        sprite(nebula, pose, far, 110, 48, 70, 35, tint, 180);
-        sprite(nebula, pose, far, 215, 62, 80, 40, tint, 210);
-        sprite(nebula, pose, far, 305, 40, 60, 30, tint, 150);
-
-        VertexConsumer stars = buffer(context, "star");
-        Random random = new Random(42); // same seed, so the stars stay put
         long time = System.currentTimeMillis();
-        for (int i = 0; i < 260; i++) {
-            float around = random.nextFloat() * 360, up = 12 + random.nextFloat() * 76;
-            float size = 0.35f + random.nextFloat() * 0.9f;
-            int alpha = 170 + (int) (80 * Math.sin(time / 500.0 + i)); // twinkle
-            sprite(stars, pose, far, around, up, size, size, i % 5 == 0 ? tint : 0xFFFFFF, alpha);
-        }
 
-        sprite(buffer(context, "ringed"), pose, far * 0.99f, 40, 38, 26, 26, tint, 255);
-        sprite(buffer(context, "planet"), pose, far * 0.99f, 165, 30, 14, 14, 0xFFD6AA, 255);
-        sprite(buffer(context, "moonlet"), pose, far * 0.99f, 255, 55, 7, 7, 0xEBEBFF, 255);
-        sprite(buffer(context, "planet"), pose, far * 0.99f, 318, 26, 9, 9, tint, 255);
+        // two layers of swirling energy that slowly drift in opposite directions
+        VertexConsumer energy = buffer(context, "energy");
+        dome(energy, pose, far, (time % 240000) / 240000f, tint, 235, 0);
+        dome(energy, pose, far * 0.99f, -(time % 400000) / 400000f + 0.37f, tint, 140, 25);
+
+        // little glowing embers
+        VertexConsumer stars = buffer(context, "star");
+        Random random = new Random(42); // same seed, so they stay put
+        for (int i = 0; i < 180; i++) {
+            float around = random.nextFloat() * 360, up = 10 + random.nextFloat() * 70;
+            float size = 0.3f + random.nextFloat() * 0.7f;
+            int alpha = 170 + (int) (80 * Math.sin(time / 500.0 + i)); // twinkle
+            sprite(stars, pose, far * 0.97f, around, up, size, size, i % 3 == 0 ? 0xFFFFFF : tint, alpha);
+        }
+    }
+
+    /** Wraps the energy picture all around the sky, fading out near the ground. */
+    private static void dome(VertexConsumer buffer, PoseStack.Pose pose, float far, float scroll, int color,
+                             int strength, float turn) {
+        float[] ups = {3, 14, 28, 45, 65, 88};
+        float[] fade = {0, 0.75f, 1, 1, 0.7f, 0};
+        int pieces = 36;
+        for (int ring = 0; ring + 1 < ups.length; ring++) {
+            for (int i = 0; i < pieces; i++) {
+                int[][] corners = {{i, ring}, {i + 1, ring}, {i + 1, ring + 1}, {i, ring + 1}};
+                for (int side = 0; side < 2; side++) {
+                    for (int n = 0; n < 4; n++) {
+                        int[] c = corners[side == 0 ? n : 3 - n];
+                        double yaw = Math.toRadians(c[0] * 360.0 / pieces + turn);
+                        double pitch = Math.toRadians(ups[c[1]]);
+                        buffer.addVertex(pose, (float) (Math.cos(pitch) * Math.sin(yaw) * far),
+                                        (float) (Math.sin(pitch) * far),
+                                        (float) (Math.cos(pitch) * Math.cos(yaw) * far))
+                                .setColor((int) (strength * fade[c[1]]) << 24 | color)
+                                .setUv(c[0] * 3f / pieces + scroll, 1 - ups[c[1]] / 90f)
+                                .setOverlay(OverlayTexture.NO_OVERLAY)
+                                .setLight(0xF000F0)
+                                .setNormal(pose, 0, 1, 0);
+                    }
+                }
+            }
+        }
     }
 
     private static VertexConsumer buffer(WorldRenderContext context, String name) {

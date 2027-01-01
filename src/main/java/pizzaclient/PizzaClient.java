@@ -22,7 +22,7 @@ public class PizzaClient implements ClientModInitializer {
     private static final int[] COLORS = {0xA855F7, 0xEF4444, 0x3B82F6, 0x22C55E, 0xF97316, 0xEC4899};
     public static int color = 5; // pink
     public static final String[] VISUALS = {"Particle trail", "Halo", "Jump ring", "Hit sparks"};
-    public static final String[] WINGS = {"Silver", "Gold"};
+    public static final String[] WINGS = {"Red", "Blue", "Purple", "Green", "Silver", "Gold"};
     public static int wing = 0; // -1 means no wings
     public static final boolean[] ON = {true, true, true, true};
     private boolean wasOnGround = true;

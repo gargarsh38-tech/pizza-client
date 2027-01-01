@@ -48,7 +48,7 @@ public class PizzaScreen extends Screen {
 
     @Override
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float delta) {
-        int[] dim = {0x88000000, 0, 0xCC000000};
+        int[] dim = {0x55000000, 0, 0xAA000000};
         g.fill(0, 0, width, height, dim[Config.STYLE[4]]);
     }
 
